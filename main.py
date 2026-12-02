@@ -16,6 +16,11 @@ LINE = (
     "and you just bought another plant."
 )
 
+# The gate: 1-140 chars, at most 20 words, not only white space.
+assert 1 <= len(LINE) <= 140, "line outside the 1-140 char gate"
+assert len(LINE.split()) <= 20, "line over the 20-word cap"
+assert LINE.strip(), "line is only white space"
+
 
 def _write(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
