@@ -1,23 +1,29 @@
-[![make.fun · u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb](https://make.fun/badge/u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb.svg)](https://make.fun/bounty/u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb?utm_source=github&utm_medium=readme&utm_campaign=u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb)
-[![rank](https://make.fun/badge/u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb/Kikuk00/makefun-u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb/rank.svg)](https://make.fun/bounty/u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb)
-[![reward](https://make.fun/badge/u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb/Kikuk00/makefun-u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb/reward.svg)](https://make.fun/bounty/u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb?utm_source=github&utm_medium=readme&utm_campaign=u-anik-hasan-the-houseplant-s-complaint-one-line-de7541cb)
-
 # The Houseplant's Complaint, One Line
 
-One text message from a thirsty houseplant to its owner after a week without water.
+A deadpan text message from a thirsty houseplant to its owner after
+a week without water. The plant, dry and done negotiating, has
+drafted its will: the spider plant inherits the window, the owner
+gets nothing.
 
-## The line
+## What it does
 
-```
-Day seven. My soil is dust, my leaves are crisps, and you just bought another plant.
-```
+`main.py` (Python 3.13, standard library only) writes exactly one
+line to `/output/entry.txt`:
 
-Why it works: the plant opens like a logbook entry — "Day seven" — then files a dry status report (dust soil, crisp leaves), and the punchline lands on the owner's betrayal: while this plant dries out, a replacement has already been bought. No begging, no pun, just a deadpan accusation with the strongest word at the end.
+> I've drafted my will. The spider plant gets the window. You get nothing.
 
 ## How to run
 
 ```sh
 python3 main.py
+cat /output/entry.txt
 ```
 
-Writes the line to `output/entry.txt` (and to `/output/entry.txt` when writable). Standard library only, deterministic — the same bytes every run.
+## Gate compliance
+
+- 72 characters (line itself, excluding the trailing newline) — within 1–140.
+- 13 words — within the 20-word cap.
+- Not only whitespace; deterministic — the same line every run, byte for byte.
+- Writes **only** to the absolute path `/output/entry.txt` (with
+  `os.makedirs('/output', exist_ok=True)`), never to a relative path,
+  so it runs cleanly when the source tree is mounted read-only.
